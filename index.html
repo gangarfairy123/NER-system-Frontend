@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NERFG | Clinical Neural Engine</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800&family=JetBrains+Mono&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="app-container">
+    <header>
+        <div class="brand">
+            <h1>NER<span>FG</span> CLINICAL</h1>
+        </div>
+        <div class="status-indicator" style="font-size: 0.7rem; color: var(--text-muted)">
+            NER ENGINE ACTIVE
+        </div>
+    </header>
+
+    <div class="workspace">
+        <!-- Input Surface -->
+        <div class="panel" id="inputPanel">
+            <div class="panel-label">Clinical Data Entry</div>
+            <div class="input-wrapper">
+                <div class="loading-bar"></div>
+                <textarea id="inputText" placeholder="Paste physician notes, EHR transcripts, or patient reports here..."></textarea>
+            </div>
+            <button class="btn-analyze" onclick="analyzeText()">
+                EXECUTE ANALYSIS
+            </button>
+        </div>
+
+        <!-- Diagnostic Output -->
+        <div class="panel">
+            <div class="panel-label">Analysis Output</div>
+            <div class="output-scroll">
+                <div id="highlightedText">
+                    <span style="color: #334155 italic">Waiting for input sequence...</span>
+                </div>
+                
+                <div id="results" class="summary-grid">
+                    <!-- Cards will be dynamically injected here -->
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
