@@ -1,72 +1,74 @@
 :root {
-    /* Color Psychology: Authority, Trust, and Precision */
-    --bg-dark: #020617;        /* Deep Space Blue */
-    --panel-bg: #0f172a;     /* Professional Slate */
-    --accent: #2dd4bf;       /* Medical Teal (Calming/Healing) */
-    --accent-hover: #38bdf8; /* Procedure Blue */
+    --bg-dark: #020617;
+    --panel-bg: #0f172a;
+    --accent: #2dd4bf;
+    --accent-hover: #38bdf8;
     --border: #1e293b;
     --text-main: #f8fafc;
     --text-muted: #94a3b8;
 
-    /* Diagnostic Entity Palette */
-    --symptom: #fb7185; /* Soft Rose */
-    --disease: #fbbf24; /* Amber Warning */
-    --drug: #34d399;    /* Clean Green */
-    --dosage: #60a5fa;  /* Tech Blue */
-    --freq: #a78bfa;    /* Logic Purple */
+    /* Diagnostic Palette */
+    --symptom: #fb7185;
+    --disease: #fbbf24;
+    --drug: #34d399;
+    --dosage: #60a5fa;
+    --freq: #a78bfa;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
 }
 
 body {
-    margin: 0;
     font-family: 'Inter', system-ui, sans-serif;
     background-color: var(--bg-dark);
     color: var(--text-main);
-    height: 100vh;
+    min-height: 100vh;
     display: flex;
     justify-content: center;
-    align-items: center;
+    padding: 20px;
 }
 
 .app-container {
-    width: 94%;
+    width: 100%;
     max-width: 1400px;
-    height: 88vh;
-    display: grid;
-    grid-template-rows: auto 1fr;
+    display: flex;
+    flex-direction: column;
     gap: 20px;
 }
 
-/* Professional Medical Header */
+/* Header */
 header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 10px 5px;
+    padding-bottom: 15px;
     border-bottom: 1px solid var(--border);
 }
 
-.brand {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-}
-
 .brand h1 {
-    font-size: 1.2rem;
-    margin: 0;
-    letter-spacing: 1px;
+    font-size: clamp(1rem, 5vw, 1.25rem);
     font-weight: 800;
-    text-transform: uppercase;
+    letter-spacing: 1px;
 }
 
 .brand span { color: var(--accent); }
 
-/* Main Workspace Grid */
+/* Main Responsive Workspace */
 .workspace {
     display: grid;
-    grid-template-columns: 480px 1fr;
+    grid-template-columns: 1fr; /* Default: Stacked for Mobile */
     gap: 20px;
-    height: 100%;
+}
+
+/* Tablet & Desktop Layout */
+@media (min-width: 1024px) {
+    .workspace {
+        grid-template-columns: 400px 1fr;
+        height: 78vh; /* Fixed height only on large screens */
+    }
 }
 
 .panel {
@@ -83,106 +85,91 @@ header {
     padding: 12px 20px;
     background: rgba(255,255,255,0.03);
     border-bottom: 1px solid var(--border);
-    font-size: 0.75rem;
+    font-size: 0.7rem;
     font-weight: 700;
     color: var(--text-muted);
     text-transform: uppercase;
-    letter-spacing: 1px;
 }
 
-/* Perfected Input Space */
+/* Input Surface */
 .input-wrapper {
     position: relative;
     flex-grow: 1;
-    padding: 0;
 }
 
 textarea {
     width: 100%;
-    height: 100%;
+    min-height: 250px; /* Better for mobile touch */
     background: #0a101f;
     border: none;
     color: var(--text-main);
-    padding: 24px;
-    font-family: 'JetBrains Mono', 'Courier New', monospace;
+    padding: 20px;
+    font-family: 'JetBrains Mono', monospace;
     font-size: 1rem;
-    line-height: 1.7;
+    line-height: 1.6;
     resize: none;
     outline: none;
-    box-sizing: border-box;
 }
 
-textarea::placeholder { color: #334155; }
+@media (min-width: 1024px) {
+    textarea { height: 100%; }
+}
 
-/* Tactical Analyze Button */
 .btn-analyze {
-    margin: 20px;
+    margin: 15px;
     padding: 16px;
     background: var(--accent);
     color: #042f2e;
     border: none;
     border-radius: 8px;
     font-weight: 700;
-    font-size: 0.9rem;
     cursor: pointer;
-    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 10px;
+    transition: 0.2s;
 }
 
-.btn-analyze:hover {
-    background: var(--accent-hover);
-    transform: translateY(-1px);
-    box-shadow: 0 4px 15px rgba(45, 212, 191, 0.3);
-}
+.btn-analyze:hover { background: var(--accent-hover); }
 
-.btn-analyze:active { transform: translateY(0); }
-
-/* Output Section */
+/* Output Content */
 .output-scroll {
-    padding: 24px;
+    padding: 20px;
     overflow-y: auto;
 }
 
 #highlightedText {
-    font-size: 1.15rem;
-    line-height: 2.2;
-    color: var(--text-main);
-    background: rgba(0,0,0,0.1);
-    padding: 20px;
+    font-size: 1.05rem;
+    line-height: 2;
+    background: rgba(0,0,0,0.2);
+    padding: 15px;
     border-radius: 8px;
-    border-left: 3px solid var(--border);
-    margin-bottom: 30px;
+    margin-bottom: 25px;
+    word-wrap: break-word;
 }
 
-/* Entity Highlighting */
-.SYMPTOM { color: var(--symptom); background: rgba(251, 113, 133, 0.1); padding: 2px 4px; border-radius: 4px; border-bottom: 2px solid var(--symptom); }
-.DISEASE { color: var(--disease); background: rgba(251, 191, 36, 0.1); padding: 2px 4px; border-radius: 4px; border-bottom: 2px solid var(--disease); }
-.DRUG { color: var(--drug); background: rgba(52, 211, 153, 0.1); padding: 2px 4px; border-radius: 4px; border-bottom: 2px solid var(--drug); }
-.DOSAGE { color: var(--dosage); border-bottom: 1px dotted var(--dosage); }
-
-/* Insights Grid */
+/* Summary Grid - Adaptive Columns */
 .summary-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-    gap: 15px;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 12px;
 }
 
 .summary-card {
     background: rgba(255,255,255,0.02);
     border: 1px solid var(--border);
-    padding: 15px;
-    border-radius: 10px;
+    padding: 12px;
+    border-radius: 8px;
 }
 
-.card-tag { font-size: 0.65rem; color: var(--text-muted); text-transform: uppercase; margin-bottom: 5px; display: block; }
-.card-val { font-size: 0.95rem; font-weight: 600; color: var(--accent); }
+.card-tag { font-size: 0.6rem; color: var(--text-muted); text-transform: uppercase; }
+.card-val { font-size: 0.85rem; font-weight: 600; color: var(--accent); display: block; margin-top: 4px; }
 
-/* Loading Bar Animation */
+/* Entity Styles */
+.SYMPTOM { color: var(--symptom); border-bottom: 2px solid var(--symptom); background: rgba(251, 113, 133, 0.1); padding: 0 4px; }
+.DISEASE { color: var(--disease); border-bottom: 2px solid var(--disease); background: rgba(251, 191, 36, 0.1); padding: 0 4px; }
+.DRUG { color: var(--drug); border-bottom: 2px solid var(--drug); background: rgba(52, 211, 153, 0.1); padding: 0 4px; }
+
+/* Loader */
 .loading-bar {
-    height: 2px;
+    height: 3px;
     width: 0;
     background: var(--accent);
     position: absolute;
@@ -192,13 +179,12 @@ textarea::placeholder { color: #334155; }
 
 .analyzing .loading-bar {
     width: 100%;
-    animation: flow 1.5s infinite;
+    animation: pulse 1.5s infinite;
 }
 
-@keyframes flow {
-    0% { opacity: 0.5; }
+@keyframes pulse {
+    0%, 100% { opacity: 0.6; }
     50% { opacity: 1; }
-    100% { opacity: 0.5; }
 }
 
 .hidden { display: none; }
